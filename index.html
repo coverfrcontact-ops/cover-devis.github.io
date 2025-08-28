@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Acceptation Devis – Cover</title>
+  <!-- Import Montserrat depuis Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function() {
+      emailjs.init("AkY4j-SuCfne_-4ER"); // Clé publique EmailJS
+    })();
+  </script>
+  <style>
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+    .form-container {
+      max-width: 500px;
+      margin: auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .form-container img {
+      max-width: 150px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #999;
+      cursor: not-allowed;
+    }
+    button:hover:enabled {
+      background-color: #0056b3;
+    }
+    #status {
+      margin-top: 10px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    .checkbox-container input {
+      width: auto;
+      margin-right: 10px;
+    }
+    .checkbox-container a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .checkbox-container a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <img src="https://i.ibb.co/B5KGyrnD/Whats-App-Image-2025-08-07-19-03-33-0e1c3575-removebg-preview.jpg" alt="Logo Cover">
+    <h2>Acceptation Devis – Cover</h2>
+    
+    <input type="text" id="prenom" placeholder="Prénom" required>
+    <input type="text" id="nom" placeholder="Nom" required>
+    <input type="email" id="email" placeholder="Email" required>
+    
+    <div class="checkbox-container">
+      <input type="checkbox" id="acceptConditions">
+      <label for="acceptConditions">J'accepte les <a href="https://secondary-share-579280.framer.app/fr/documents" target="_blank">Conditions d'Achat Cover</a></label>
+    </div>
+
+    <button id="sendBtn" disabled>Accepter le devis</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    const sendBtn = document.getElementById("sendBtn");
+    const status = document.getElementById("status");
+    const acceptCheckbox = document.getElementById("acceptConditions");
+
+    // Activer/désactiver le bouton selon la case
+    acceptCheckbox.addEventListener("change", () => {
+      sendBtn.disabled = !acceptCheckbox.checked;
+    });
+
+    sendBtn.addEventListener("click", () => {
+      const prenom = document.getElementById("prenom").value.trim();
+      const nom = document.getElementById("nom").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      if (!prenom || !nom || !email) {
+        status.textContent = "Merci de remplir tous les champs ❌";
+        return;
+      }
+
+      sendBtn.disabled = true;
+      status.textContent = "Envoi en cours…";
+
+      emailjs.send("service_48708k7", "template_38rsuq1", {
+        prenom: prenom,
+        nom: nom,
+        email: email,
+        page: window.location.href,
+        click_time: new Date().toLocaleString(),
+        user_agent: navigator.userAgent,
+        objet: "✅ Acceptation de devis – Cover",
+        accept_conditions: acceptCheckbox.checked ? "Oui" : "Non"
+      }).then(() => {
+        status.textContent = "Devis accepté et mail envoyé ✅";
+      }).catch(err => {
+        status.textContent = "Erreur lors de l'envoi ❌";
+        console.error(err);
+      }).finally(() => {
+        setTimeout(() => { sendBtn.disabled = !acceptCheckbox.checked; }, 2000);
+      });
+    });
+  </script>
+
+</body>
+</html>
